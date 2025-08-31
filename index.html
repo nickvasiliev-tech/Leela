@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Leela — modular build (field + ChatGPT + logging)</title>
+<style>
+  :root{--bg:#0f1020;--panel:#181a25;--ink:#e8ebff;--muted:#a9afd6;--good:#6fd3ff;--bad:#ff7a7a}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:14px/1.35 system-ui,Segoe UI,Inter,Arial;
+       display:grid;grid-template-columns:minmax(560px,3fr) 380px}
+  #field{background:#111;display:flex;align-items:center;justify-content:center}
+  #side{background:var(--panel);padding:10px;display:flex;flex-direction:column;gap:10px;border-left:1px solid #262a4d}
+  h2{margin:.3rem 0 .4rem}
+  button{background:#3340c8;border:1px solid #4a56ff;color:var(--ink);border-radius:10px;padding:6px 10px;cursor:pointer}
+  .kv{display:grid;grid-template-columns:90px 1fr;gap:4px 8px}
+  #log{background:#0d0f20;border:1px solid #2a2e57;border-radius:8px;padding:6px;height:120px;overflow:auto;font-size:12px}
+  .cell{stroke:#2a2e57;fill:#1a1d3f}
+  .link{fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.95;pointer-events:none}
+  .arrow{stroke:var(--good)} .snake{stroke:var(--bad)}
+  #chatBox{background:#0d0f20;border:1px solid #2a2e57;border-radius:8px;padding:6px;overflow:auto;height:220px}
+  .msg{margin:.35em 0} .role{font-weight:700;color:var(--good)}
+  input,select{background:#0f1230;color:var(--ink);border:1px solid #2a2e57;border-radius:8px;padding:6px}
+</style>
+</head>
+<body>
+  <div id="field"></div>
+  <aside id="side">
+    <section>
+      <h2>Dataset</h2>
+      <div class="kv">
+        <strong>Pos</strong><span id="pos">—</span>
+        <strong>Cell</strong><span id="cellName">—</span>
+        <strong>Dice</strong><span><button id="btnRoll">Roll</button> <span id="dice">—</span></span>
+      </div>
+      <div id="summary" class="kv" style="margin:6px 0"></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button id="btnReload">Reload field</button>
+        <span id="bootStatus" style="font-size:12px;color:#b7bbee"></span>
+      </div>
+      <div id="log"></div>
+    </section>
+
+    <section>
+      <h2>Guide</h2>
+      <div id="chatBox"></div>
+      <div style="display:flex;gap:6px">
+        <input id="chatInput" placeholder="Say something…" style="flex:1"/>
+        <button id="chatSend">Send</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <label>API key <input type="password" id="apiKey" placeholder="sk-..."/></label>
+        <label><input type="checkbox" id="useRt" checked/> ChatGPT voice</label>
+        <select id="voiceSel"><option value="verse">verse</option><option value="alloy">alloy</option><option value="aria">aria</option></select>
+        <button id="rtConnect">Connect voice</button>
+        <span id="rtState" style="font-size:12px;color:#b7bbee">disconnected</span>
+      </div>
+      <audio id="rtAudio" autoplay playsinline></audio>
+    </section>
+  </aside>
+
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>

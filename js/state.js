@@ -1,0 +1,1 @@
+export const S={cells:new Map(),links:[],pos:1,journey:[],finished:false,rt:{pc:null,dc:null,connected:false,voice:'verse',speakQ:[]}};
